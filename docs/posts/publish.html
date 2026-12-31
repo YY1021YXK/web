@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>五个绿色对勾，为什么文章还是旧的？ · 舒云</title>
-<link rel="stylesheet" href="../style.css?v=ebdc4025147a">
-<script defer src="../blog.js?v=b9990658feae"></script></head>
+<link rel="stylesheet" href="../style.css?v=f27b0eb1037b">
+<script defer src="../blog.js?v=9ca7cde9e6de"></script></head>
 <body class="post">
 <header><a class="brand" href="../index.html">舒云</a>
 <nav><a href="../index.html#posts">文章</a><a href="../index.html#categories">分类</a><a href="../about.html">关于</a>
@@ -29,7 +29,22 @@
 </ol>
 <p>这里还有个容易误会的地方。构建发生在 GitHub 的临时机器里，生成的网页直接拿去发布，仓库里的 HTML 文件不会随之改写。</p>
 <h2 id="_4">下次我会这样查</h2>
-<p>先在 <a href="https://github.com/YY1021YXK/web/actions/workflows/pages.yml">Actions</a> 找到对应提交，核对工作流名字。再分别看 build 和 deploy，哪一步出现红叉就展开哪一步的日志。如果两步都成功，首页也变了，只有文章里没变，那就轮到<a href="cache.html">检查浏览器缓存</a>了。</p><a class="back" href="../index.html#posts">← 返回全部文章</a></article><aside><details open><summary>文章目录</summary><div class="toc">
+<p>先在 <a href="https://github.com/YY1021YXK/web/actions/workflows/pages.yml">Actions</a> 找到对应提交，核对工作流名字。再分别看 build 和 deploy，哪一步出现红叉就展开哪一步的日志。如果两步都成功，首页也变了，只有文章里没变，那就轮到<a href="cache.html">检查浏览器缓存</a>了。</p><a class="back" href="../index.html#posts">← 返回全部文章</a><div id="comments" data-server="" data-post="publish">
+<h2>评论</h2>
+<div id="waline"></div>
+<div id="github-comments">
+<form id="composer">
+<textarea required maxlength="1000" aria-label="留言" placeholder="欢迎留言，支持 Markdown…"></textarea>
+<div class="actions"><span id="count">0 字</span><button type="submit" disabled>前往 GitHub 发布 ↗</button></div>
+</form>
+<p class="hint">使用 GitHub 账号公开留言，在新页面确认提交。请勿填写邮箱等隐私信息。</p>
+<div class="sort" role="group" aria-label="评论排序">
+<button data-order="first" aria-pressed="true">按正序</button>
+<button data-order="last" aria-pressed="false">按倒序</button>
+<button data-order="hot" aria-pressed="false">按热度</button></div>
+<div id="messages" aria-live="polite">正在读取评论…</div>
+<a class="thread" href="https://github.com/YY1021YXK/web/issues">在 GitHub 查看讨论 ↗</a>
+</div></div><script defer src="../comments.js?v=2f89c92a1f11"></script></article><aside><details open><summary>文章目录</summary><div class="toc">
 <ul>
 <li><a href="#_1">先看绿色对勾旁边的字</a></li>
 <li><a href="#_2">第一次发布和第一次自动构建</a></li>

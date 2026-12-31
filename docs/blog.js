@@ -11,7 +11,7 @@ theme.onclick = () => {
   setTheme(dark);
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 };
-const search = document.querySelector('input');
+const search = document.querySelector('#posts input');
 if (search) {
   const buttons = document.querySelectorAll('[data-filter]');
   const posts = document.querySelectorAll('[data-category]');
@@ -31,4 +31,25 @@ if (search) {
       filter();
     };
   }
+}
+
+if (contents) {
+  const links = [...contents.querySelectorAll('a[href^="#"]')];
+  const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  let active;
+  function highlight() {
+    const index = headings.findLastIndex(h => h && h.getBoundingClientRect().top <= 100);
+    const next = links[Math.max(0, index)];
+    if (!next || next === active) return;
+    active?.removeAttribute('aria-current');
+    active = next;
+    active.setAttribute('aria-current', 'location');
+    const aside = contents.parentElement;
+    if (aside.scrollHeight > aside.clientHeight) {
+      aside.scrollTop += active.getBoundingClientRect().top - aside.getBoundingClientRect().top - aside.clientHeight / 2;
+    }
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  window.addEventListener('resize', highlight);
+  highlight();
 }

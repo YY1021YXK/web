@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>从一篇 Markdown 到个人博客 · 舒云</title>
-<link rel="stylesheet" href="../style.css?v=ebdc4025147a">
-<script defer src="../blog.js?v=b9990658feae"></script></head>
+<link rel="stylesheet" href="../style.css?v=f27b0eb1037b">
+<script defer src="../blog.js?v=9ca7cde9e6de"></script></head>
 <body class="post">
 <header><a class="brand" href="../index.html">舒云</a>
 <nav><a href="../index.html#posts">文章</a><a href="../index.html#categories">分类</a><a href="../about.html">关于</a>
@@ -36,7 +36,22 @@ summary: 记下今天弄明白的一个问题。
 <p>想试试全文搜索，可以在首页搜「候选范围」。这四个字藏在课堂笔记的正文里，标题和摘要里都没有。</p>
 <h2 id="_4">后来补上的一步</h2>
 <p>最初我在项目目录里运行 <code>python build.py</code>，然后打开 <code>docs/index.html</code> 检查效果。后来我直接在 GitHub 上改文章，才发现中间少了这一步。</p>
-<p><strong>12 月 31 日更新</strong>：<a href="publish.html">现在由 GitHub Actions 运行构建脚本</a>。平时写文章，只要把 Markdown 提交到 main 就可以了。</p><a class="back" href="../index.html#posts">← 返回全部文章</a></article><aside><details open><summary>文章目录</summary><div class="toc">
+<p><strong>12 月 31 日更新</strong>：<a href="publish.html">现在由 GitHub Actions 运行构建脚本</a>。平时写文章，只要把 Markdown 提交到 main 就可以了。</p><a class="back" href="../index.html#posts">← 返回全部文章</a><div id="comments" data-server="" data-post="blog">
+<h2>评论</h2>
+<div id="waline"></div>
+<div id="github-comments">
+<form id="composer">
+<textarea required maxlength="1000" aria-label="留言" placeholder="欢迎留言，支持 Markdown…"></textarea>
+<div class="actions"><span id="count">0 字</span><button type="submit" disabled>前往 GitHub 发布 ↗</button></div>
+</form>
+<p class="hint">使用 GitHub 账号公开留言，在新页面确认提交。请勿填写邮箱等隐私信息。</p>
+<div class="sort" role="group" aria-label="评论排序">
+<button data-order="first" aria-pressed="true">按正序</button>
+<button data-order="last" aria-pressed="false">按倒序</button>
+<button data-order="hot" aria-pressed="false">按热度</button></div>
+<div id="messages" aria-live="polite">正在读取评论…</div>
+<a class="thread" href="https://github.com/YY1021YXK/web/issues">在 GitHub 查看讨论 ↗</a>
+</div></div><script defer src="../comments.js?v=2f89c92a1f11"></script></article><aside><details open><summary>文章目录</summary><div class="toc">
 <ul>
 <li><a href="#_1">一篇文章有两个地址</a></li>
 <li><a href="#_2">写下第一篇文章</a></li>

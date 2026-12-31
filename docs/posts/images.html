@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>给博客插一张图，路径该从哪里算？ · 舒云</title>
-<link rel="stylesheet" href="../style.css?v=ebdc4025147a">
-<script defer src="../blog.js?v=b9990658feae"></script></head>
+<link rel="stylesheet" href="../style.css?v=f27b0eb1037b">
+<script defer src="../blog.js?v=9ca7cde9e6de"></script></head>
 <body class="post">
 <header><a class="brand" href="../index.html">舒云</a>
 <nav><a href="../index.html#posts">文章</a><a href="../index.html#categories">分类</a><a href="../about.html">关于</a>
@@ -31,7 +31,22 @@
 </code></pre>
 <h2 id="_3">为什么编辑器里可能看不到图</h2>
 <p>GitHub 预览 Markdown 时，从源文件的位置找图片。发布后的浏览器则从文章网页的位置找。两条路径的起点不同，所以我会打开发布后的文章再检查一次。</p>
-<p>如果图片仍然没出现，可以在文章页右键图片，选择在新标签页中打开。检查地址有没有漏掉项目名 <code>/web/</code>，再看看文件名大小写是否一致。比如 <code>sky.jpg</code> 和 <code>Sky.JPG</code> 在网站上可能指向不同文件。</p><a class="back" href="../index.html#posts">← 返回全部文章</a></article><aside><details open><summary>文章目录</summary><div class="toc">
+<p>如果图片仍然没出现，可以在文章页右键图片，选择在新标签页中打开。检查地址有没有漏掉项目名 <code>/web/</code>，再看看文件名大小写是否一致。比如 <code>sky.jpg</code> 和 <code>Sky.JPG</code> 在网站上可能指向不同文件。</p><a class="back" href="../index.html#posts">← 返回全部文章</a><div id="comments" data-server="" data-post="images">
+<h2>评论</h2>
+<div id="waline"></div>
+<div id="github-comments">
+<form id="composer">
+<textarea required maxlength="1000" aria-label="留言" placeholder="欢迎留言，支持 Markdown…"></textarea>
+<div class="actions"><span id="count">0 字</span><button type="submit" disabled>前往 GitHub 发布 ↗</button></div>
+</form>
+<p class="hint">使用 GitHub 账号公开留言，在新页面确认提交。请勿填写邮箱等隐私信息。</p>
+<div class="sort" role="group" aria-label="评论排序">
+<button data-order="first" aria-pressed="true">按正序</button>
+<button data-order="last" aria-pressed="false">按倒序</button>
+<button data-order="hot" aria-pressed="false">按热度</button></div>
+<div id="messages" aria-live="polite">正在读取评论…</div>
+<a class="thread" href="https://github.com/YY1021YXK/web/issues">在 GitHub 查看讨论 ↗</a>
+</div></div><script defer src="../comments.js?v=2f89c92a1f11"></script></article><aside><details open><summary>文章目录</summary><div class="toc">
 <ul>
 <li><a href="#_1">先借用首页的天空</a></li>
 <li><a href="#_2">顺着网页的位置走一遍</a></li>

@@ -54,6 +54,28 @@ def page(name, title, hero, content, kind):
     target.write_text(html, encoding='utf-8')
     return sha256(html.encode('utf-8')).hexdigest()[:12]
 
+# Set to your public Waline HTTPS endpoint to enable guest comments.
+waline_server = ''
+comments_js = asset('comments.js')
+
+def discussion(slug):
+    return f"""<div id="comments" data-server="{escape(waline_server)}" data-post="{escape(slug)}">
+<h2>评论</h2>
+<div id="waline"></div>
+<div id="github-comments">
+<form id="composer">
+<textarea required maxlength="1000" aria-label="留言" placeholder="欢迎留言，支持 Markdown…"></textarea>
+<div class="actions"><span id="count">0 字</span><button type="submit" disabled>前往 GitHub 发布 ↗</button></div>
+</form>
+<p class="hint">使用 GitHub 账号公开留言，在新页面确认提交。请勿填写邮箱等隐私信息。</p>
+<div class="sort" role="group" aria-label="评论排序">
+<button data-order="first" aria-pressed="true">按正序</button>
+<button data-order="last" aria-pressed="false">按倒序</button>
+<button data-order="hot" aria-pressed="false">按热度</button></div>
+<div id="messages" aria-live="polite">正在读取评论…</div>
+<a class="thread" href="https://github.com/{author}/web/issues">在 GitHub 查看讨论 ↗</a>
+</div></div><script defer src="../{comments_js}"></script>"""
+
 items = []
 links = {}
 categories = sorted({p[3] for p in posts})
@@ -64,7 +86,7 @@ for published, slug, title, category, summary, body, toc in posts:
 <time>{published}</time>　·　约 {minutes} 分钟阅读"""
     sidebar = f'<aside><details open><summary>文章目录</summary>{toc}</details></aside>' if '<li>' in toc else ''
     version = page(f'posts/{slug}.html', title, hero, f"""
-<article>{body}<a class="back" href="../index.html#posts">← 返回全部文章</a></article>{sidebar}""", 'post')
+<article>{body}<a class="back" href="../index.html#posts">← 返回全部文章</a>{discussion(slug)}</article>{sidebar}""", 'post')
     links[slug] = f'posts/{slug}.html?v={version}'
     items.append(f"""<section data-category="{category}">
 <div class="meta">{category}　/　<time>{published}</time>　·　{minutes} 分钟</div>

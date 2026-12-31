@@ -38,7 +38,7 @@ input::placeholder {color:var(--muted)}
 #categories {gap:6px;flex-wrap:wrap;margin:20px 0 26px}
 [data-filter] {padding:5px 16px;border-radius:20px;font-size:14px;color:var(--muted)}
 [data-filter]:hover {background:var(--wash)}
-[aria-pressed=true],[aria-pressed=true]:hover {background:var(--blue);color:var(--paper)}
+[data-filter][aria-pressed=true],[data-filter][aria-pressed=true]:hover {background:var(--blue);color:var(--paper)}
 section {position:relative;border-top:1px solid var(--line);padding:30px 36px 30px 0}
 section:last-of-type {padding-bottom:0}
 .meta {font-size:13px;color:var(--blue)}
@@ -73,3 +73,22 @@ summary {font-weight:bold}
  section a:after {content:""}
  .brand {font-size:22px}
 }
+
+.toc a {display:block;padding-left:12px;border-left:3px solid transparent}
+.toc a[aria-current] {border-color:var(--blue);font-weight:700;color:var(--ink)}
+#comments {margin-top:42px;border-top:1px solid var(--line);padding-top:32px;font-size:15px;line-height:1.7}
+#comments h2 {margin:0 0 22px;font-size:23px}
+#composer {border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+#composer:focus-within {border-color:var(--blue)}
+#composer textarea {display:block;width:100%;min-height:155px;resize:vertical;background:transparent;color:inherit;border:0;outline:none;font:inherit}
+.actions,.sort {display:flex;align-items:center;justify-content:end;gap:12px;font-size:14px;color:var(--muted)}
+.actions button {border-radius:8px;padding:7px 14px;background:var(--blue);color:var(--paper)}
+.actions button:disabled {opacity:.6;cursor:default}
+.hint,.thread,.message a {font-size:13px;color:var(--muted)}
+.sort {margin:26px 0 16px;border-bottom:1px solid var(--line)}
+.sort button {padding:6px 0;border-bottom:2px solid transparent}
+.sort button[aria-pressed=true] {color:var(--blue);background:none;border-color:currentColor}
+.message {border-bottom:1px solid var(--line);margin-bottom:16px}
+.message p {white-space:pre-wrap}
+#messages {margin:16px 0}
+#waline {--waline-theme-color:var(--blue);--waline-active-color:var(--ink);--waline-white:var(--paper);--waline-color:var(--ink)}
