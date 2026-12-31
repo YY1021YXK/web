@@ -1,0 +1,14 @@
+@font-face {
+  font-family: ShuyunSong;
+  src: url("song-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+3000-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+@font-face {
+  font-family: ShuyunSong;
+  src: url("song-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+3000-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
