@@ -64,25 +64,87 @@ if (contents) {
   const pen = layer.getContext('2d');
   if (!pen) return;
   const path = [];
+  const particles = [];
+  let distance = 0;
+
+  // Emit by distance so different mouse polling rates give the same density.
+  function scatter(a, b) {
+    const dx = b.x-a.x, dy = b.y-a.y;
+    const length = Math.hypot(dx,dy);
+    if (!length) return;
+    const spacing = 9;
+    for (let d=spacing-distance; d<=length; d+=spacing) {
+      const angle = Math.random()*Math.PI*2;
+      const speed = 18 + Math.random()*52;
+      particles.push({
+        x:a.x+dx*d/length, y:a.y+dy*d/length, born:b.time,
+        vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed-8,
+        life:650+Math.random()*480, size:1+Math.random()*1.6,
+        flare:Math.random()<.22, phase:angle
+      });
+    }
+    distance = (distance+length)%spacing;
+    if (particles.length>96) particles.splice(0,particles.length-96);
+  }
+
+  function sparkle(context,x,y,r,opacity,flare,hex) {
+    context.fillStyle = hex;
+    context.globalAlpha = opacity*.18;
+    context.beginPath();
+    context.arc(x,y,r*2.4,0,Math.PI*2);
+    context.fill();
+    context.globalAlpha = opacity;
+    context.beginPath();
+    context.arc(x,y,r,0,Math.PI*2);
+    context.fill();
+    context.fillStyle = '#fffdf4';
+    context.beginPath();
+    if (flare) {
+      context.moveTo(x,y-3*r);
+      context.quadraticCurveTo(x,y,x+2*r,y);
+      context.quadraticCurveTo(x,y,x,y+3*r);
+      context.quadraticCurveTo(x,y,x-2*r,y);
+      context.quadraticCurveTo(x,y,x,y-3*r);
+    } else context.arc(x,y,r*.54,0,Math.PI*2);
+    context.fill();
+  }
+
+  function drawDust(now) {
+    const hex = auto.checked ? daylightColor() : colorInput.value;
+    for (let i=particles.length-1; i>=0; i--) {
+      const p = particles[i];
+      const age = now-p.born;
+      if (age>=p.life) {
+        particles.splice(i,1);
+        continue;
+      }
+      const t = age/1000, remaining = 1-age/p.life;
+      const twinkle = .78+.22*Math.sin(t*13+p.phase);
+      sparkle(pen,p.x+p.vx*t,p.y+p.vy*t+66*t*t,
+        p.size*Math.sqrt(remaining)*twinkle,Math.min(1,remaining*1.65)*twinkle,p.flare,hex);
+    }
+  }
   let frame = 0;
 
   function clear() {
     cancelAnimationFrame(frame);
     frame = 0;
-    path.length = 0;
+    path.length = particles.length = distance = 0;
     layer.remove();
   }
 
   function paint() {
     const now = performance.now();
     while (path.length && now - path[0].time >= lifetime) path.shift();
-    if (!path.length) return clear();
+    if (!path.length && !particles.length) return clear();
     pen.clearRect(0,0,innerWidth,innerHeight);
+    drawDust(now);
     stroke(pen, path, now);
     frame = requestAnimationFrame(paint);
   }
 
   const panel = document.querySelector('#trail-panel');
+  const dust = panel.querySelector("#trail-dust");
   const auto = panel.querySelector('#trail-auto');
   const colorInput = panel.querySelector('#trail-color');
   const widthInput = panel.querySelector('#trail-width');
@@ -129,9 +191,16 @@ if (contents) {
       x:15+i*2.7, y:37+17*Math.sin(i*.097), time:i*lifetime/100
     }));
     stroke(sample,curve,lifetime);
+    if (dust.checked) {
+      for (let i=14; i<98; i+=4) {
+        const {x,y} = curve[i];
+        sparkle(sample,x,y+14*Math.cos(i*1.7),1+i/120,i/100,i%16===2,colorInput.value);
+      }
+    } else particles.length = 0;
   }
 
   function restore(values = {}) {
+    dust.checked = values?.dust !== false;
     auto.checked = values?.auto !== false;
     colorInput.value = values?.color || daylightColor();
     widthInput.value = values?.width ?? 3.6;
@@ -142,7 +211,7 @@ if (contents) {
   function save() {
     updateTrail();
     try {
-      localStorage.setItem(key, JSON.stringify({auto:auto.checked, color:colorInput.value,
+      localStorage.setItem(key, JSON.stringify({dust:dust.checked, auto:auto.checked, color:colorInput.value,
         width:widthInput.valueAsNumber, alpha:alpha.valueAsNumber}));
     } catch {
       panel.querySelector('#trail-status').textContent = '仅在当前页面生效';
@@ -167,7 +236,9 @@ if (contents) {
       pen.setTransform(scale,0,0,scale,0,0);
       document.body.append(layer);
     }
-    path.push({x:event.clientX, y:event.clientY, time});
+    const point = {x:event.clientX, y:event.clientY, time};
+    if (dust.checked && path.length) scatter(path.at(-1),point);
+    path.push(point);
     if (path.length > 160) path.shift();
     if (!frame) frame = requestAnimationFrame(paint);
   }, {passive:true});

@@ -112,7 +112,7 @@ summary {font-weight:bold}
 #trail-panel button {color:var(--blue);padding:0}
 #trail-panel button[aria-label] {font-size:25px;line-height:1;width:28px}
 #trail-panel input {display:block;padding:0;cursor:pointer;margin:0}
-#trail-auto {width:18px;height:18px}
+#trail-auto,#trail-dust {width:18px;height:18px}
 #trail-color {width:44px;height:30px;border:0;border-radius:6px;overflow:hidden}
 #trail-panel input[type=range] {width:100%;height:22px}
 #trail-panel output {color:var(--blue);font:14px monospace}
