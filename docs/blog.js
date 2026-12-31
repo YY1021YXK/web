@@ -1,3 +1,5 @@
+const contents = document.querySelector("aside details");
+if (contents && matchMedia("(max-width:800px)").matches) contents.open = false;
 const theme = document.querySelector('#theme');
 function setTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);

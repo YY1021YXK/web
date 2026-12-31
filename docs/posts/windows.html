@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 明明装好了，为什么找不到 build.py？ · 舒云</title>
+<link rel="stylesheet" href="../style.css?v=ebdc4025147a">
+<script defer src="../blog.js?v=b9990658feae"></script></head>
+<body class="post">
+<header><a class="brand" href="../index.html">舒云</a>
+<nav><a href="../index.html#posts">文章</a><a href="../index.html#categories">分类</a><a href="../about.html">关于</a>
+<button id="theme" aria-label="切换明暗主题">☾</button></nav></header>
+<main><div class="cover"><img src="../sky.jpg?v=3c5c6d5e15b2" alt="">
+<div class="intro"><span>学习笔记</span><h1>Python 明明装好了，为什么找不到 build.py？</h1>
+<time>2026-12-31</time>　·　约 2 分钟阅读</div></div>
+<div class="board">
+<article><h2 id="_1">先读报错里的路径</h2>
+<p>那次我先运行了 <code>pip install markdown</code>。终端告诉我 <code>Requirement already satisfied</code>，接着运行脚本，却又出现了 <code>No such file or directory</code>。</p>
+<p>我把当时的命令重新看了一遍：</p>
+<pre><code class="language-text">python bulid.py
+</code></pre>
+<p>单词中间的 i 和 l 写反了。更容易忽略的是，报错里还写着 Python 去哪里找了这个文件。它去的是我的用户目录，项目却在另一个文件夹里。就算把字母换回来，路径依然不对。</p>
+<h2 id="_2">最省事的打开方法</h2>
+<p>如果是从 GitHub 下载的 ZIP，先解压。一直点进文件夹，直到能在同一个窗口里看到 <code>build.py</code>、<code>posts</code> 和 <code>docs</code>。然后点资源管理器顶部的地址栏，输入 <code>cmd</code>，按回车。</p>
+<p>在弹出的窗口里逐行运行：</p>
+<pre><code class="language-bat">dir build.py
+python -m pip install Markdown==3.8.2
+python build.py
+start docs\index.html
+</code></pre>
+<p>第一行就能确认有没有走对目录。第二行用运行脚本的那个 Python 安装依赖，版本和博客的自动构建保持一致。最后一行打开本地首页，可以点进文章核对标题和正文。</p>
+<h2 id="_3">怎么判断下一步</h2>
+<ul>
+<li>看到 <code>can't open file</code>，先对照文件名和所在目录。</li>
+<li>看到 <code>No module named 'markdown'</code>，检查运行脚本的 Python 是否安装了 Markdown。</li>
+<li>本地页面变了，线上没变，看看改过的源文件有没有提交到 main。</li>
+</ul>
+<p>现在日常写文章已经用不上这几条命令了。想改首页布局、先在自己的电脑上看看效果时，它们仍然很方便。</p><a class="back" href="../index.html#posts">← 返回全部文章</a></article><aside><details open><summary>文章目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">先读报错里的路径</a></li>
+<li><a href="#_2">最省事的打开方法</a></li>
+<li><a href="#_3">怎么判断下一步</a></li>
+</ul>
+</div>
+</details></aside></div></main>
+<footer>© YY1021YXK · <a href="https://github.com/YY1021YXK">GitHub ↗</a></footer></body></html>

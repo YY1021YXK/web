@@ -1,26 +1,48 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从一篇 Markdown 到个人博客 · YY1021YXK</title>
-<link rel="stylesheet" href="../style.css">
-<script defer src="../blog.js"></script>
-<header><a class="brand" href="../index.html">YY1021YXK<b>.</b></a>
+<title>从一篇 Markdown 到个人博客 · 舒云</title>
+<link rel="stylesheet" href="../style.css?v=ebdc4025147a">
+<script defer src="../blog.js?v=b9990658feae"></script></head>
+<body class="post">
+<header><a class="brand" href="../index.html">舒云</a>
 <nav><a href="../index.html#posts">文章</a><a href="../index.html#categories">分类</a><a href="../about.html">关于</a>
 <button id="theme" aria-label="切换明暗主题">☾</button></nav></header>
-<main><a href="../index.html#posts">← 返回文章</a>
-<h1>从一篇 Markdown 到个人博客</h1><time>2026-12-20 · 项目</time>
-<details open><summary>文章目录</summary><div class="toc">
+<main><div class="cover"><img src="../sky.jpg?v=3c5c6d5e15b2" alt="">
+<div class="intro"><span>项目</span><h1>从一篇 Markdown 到个人博客</h1>
+<time>2026-12-20</time>　·　约 2 分钟阅读</div></div>
+<div class="board">
+<article><h2 id="_1">一篇文章有两个地址</h2>
+<p>拿《不着急》来说，我在 GitHub 上编辑的是 <code>posts/walk.md</code>，读者打开的却是 <code>posts/walk.html</code>。文章改过名字，网址里依然留着最初的 walk。</p>
+<p>这是因为生成网页时，脚本把文件名用作地址，把文章里的 title 用作标题。以后想换个标题，保留文件名，之前分享出去的链接就还能用。</p>
+<h2 id="_2">写下第一篇文章</h2>
+<p>在 <code>posts</code> 里新建一个以 <code>.md</code> 结尾的文件。下面是可以直接改写的例子。前四行各占一行，冒号用英文半角，摘要和正文之间留一个空行。</p>
+<pre><code class="language-text">title: 我的第一篇笔记
+date: 2026-12-20
+category: 学习笔记
+summary: 记下今天弄明白的一个问题。
+
+## 我遇到了什么
+
+先把当时看到的现象写下来。
+</code></pre>
+<p>这里用两个井号写小标题。脚本已经把 title 放在页面最上面，再写一次一级标题就重复了。小标题还会出现在文章目录里，方便读者跳到想看的段落。</p>
+<h2 id="_3">首页是怎么来的</h2>
+<p><code>build.py</code> 逐篇读取 Markdown，把正文转换为 HTML，再按日期从新到旧排列。它从同一份内容生成两种页面。</p>
 <ul>
-<li><a href="#_1">写下第一篇文章</a></li>
-<li><a href="#_2">生成网页</a></li>
-<li><a href="#_3">本地预览</a></li>
+<li>首页展示日期、标题、摘要和分类。搜索时也能查到正文中的词。</li>
+<li>详情页放入完整正文和目录。图片、样式和脚本跟网页一起放在 <code>docs</code> 下。</li>
+</ul>
+<p>想试试全文搜索，可以在首页搜「候选范围」。这四个字藏在课堂笔记的正文里，标题和摘要里都没有。</p>
+<h2 id="_4">后来补上的一步</h2>
+<p>最初我在项目目录里运行 <code>python build.py</code>，然后打开 <code>docs/index.html</code> 检查效果。后来我直接在 GitHub 上改文章，才发现中间少了这一步。</p>
+<p><strong>12 月 31 日更新</strong>：<a href="publish.html">现在由 GitHub Actions 运行构建脚本</a>。平时写文章，只要把 Markdown 提交到 main 就可以了。</p><a class="back" href="../index.html#posts">← 返回全部文章</a></article><aside><details open><summary>文章目录</summary><div class="toc">
+<ul>
+<li><a href="#_1">一篇文章有两个地址</a></li>
+<li><a href="#_2">写下第一篇文章</a></li>
+<li><a href="#_3">首页是怎么来的</a></li>
+<li><a href="#_4">后来补上的一步</a></li>
 </ul>
 </div>
-</details><article><h2 id="_1">写下第一篇文章</h2>
-<p>文章开头写标题、日期、分类和简介。正文用 Markdown 排版，两个井号可以标记小标题。</p>
-<h2 id="_2">生成网页</h2>
-<p>在项目目录运行下面的命令，首页和文章页就会一起更新。</p>
-<pre><code class="language-sh">python build.py
-</code></pre>
-<h2 id="_3">本地预览</h2>
-<p>打开 docs 目录下的 index.html，试试按分类筛选文章。</p></article></main><footer>© YY1021YXK · <a href="https://github.com/YY1021YXK">GitHub ↗</a></footer></html>
+</details></aside></div></main>
+<footer>© YY1021YXK · <a href="https://github.com/YY1021YXK">GitHub ↗</a></footer></body></html>
