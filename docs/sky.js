@@ -61,12 +61,27 @@
   }
   const clouds=[cloudTile(18,8),cloudTile(93,24)];
   const reflection=document.createElement('canvas');
+  const cover=canvas.parentElement;
+  const view={x:0,y:0};
+  let aimX=0, aimY=0;
+  function center() { aimX=aimY=0; }
+  window.addEventListener('pointermove', event=>{
+    if (event.pointerType!=='mouse' || reduced.matches) return center();
+    const box=cover.getBoundingClientRect();
+    if (event.clientY>box.bottom || event.clientY<box.top) return center();
+    aimX=1-2*(event.clientX-box.left)/box.width;
+    aimY=1-2*(event.clientY-box.top)/box.height;
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',center);
+  window.addEventListener('blur',center);
+  window.addEventListener('scroll',center,{passive:true});
+  const leaves=document.createElement('canvas');
   const shore=document.createElement('canvas');
   function landscape(w,h) {
     if(shore.width===canvas.width && shore.height===canvas.height) return;
     shore.width=canvas.width;
     shore.height=canvas.height;
-    const g=shore.getContext('2d');
+    let g=shore.getContext('2d');
     g.scale(shore.width/w,shore.height/h);
     seed=344;
     g.fillStyle='#101c24';
@@ -79,20 +94,44 @@
       g.fillRect(x,h*.795,1.5,rise*random()*.44);
       g.globalAlpha=1;
     }
+    // A suspension bridge beyond the lakeside path.
     g.save();
-    g.translate(w*.2,h*.77);
-    g.scale(h/420,h/420);
-    g.lineWidth=.85;
+    g.translate(w*.22,h*.77);
+    const unit=Math.min(h/450,w/700);
+    g.scale(unit,unit);
+    g.lineWidth=1.6;
+    for(const x of [-84,84]) {
+      for(const leg of [-6,2]) g.fillRect(x+leg,-84,4,85);
+      g.fillRect(x-6,-80,12,6);
+    }
+    g.fillRect(-186,-20,372,4);
+    for (const side of [-1,1]) {
+      g.save();
+      g.scale(side,1);
+      g.fillRect(182,-20,4,29);
+      g.beginPath();
+      g.moveTo(184,-18);
+      g.quadraticCurveTo(226,-18,268,1);
+      g.lineWidth=4;
+      g.stroke();
+      g.fillRect(221,-14,3,22);
+      g.restore();
+    }
     g.beginPath();
-    g.moveTo(-4,0);g.lineTo(-1,-62);g.lineTo(1,-62);g.lineTo(4,0);
-    for(let y=0;y<60;y+=5) {
-      const r=4-y*.05;
-      g.moveTo(-r,-y);g.lineTo(r,-y-5);g.lineTo(-r,-y-5);
+    for(let x=-186;x<=186;x++) {
+      const y=Math.abs(x)<=84 ? -35-46*(x/84)**2 : -81+(Math.abs(x)-84)*.63;
+      g.lineTo(x,y);
+      if(x%9===0) {
+        g.lineTo(x,-20);
+        g.moveTo(x,y);
+      }
     }
     g.stroke();
-    for(const x of [-4,0,4]) g.fillRect(x,-67,1.8,10);
-    g.fillRect(-5,-59,11,2);
     g.restore();
+    leaves.width=canvas.width;
+    leaves.height=canvas.height;
+    g=leaves.getContext('2d');
+    g.scale(leaves.width/w,leaves.height/h);
     g.fillStyle='#091519';
     g.strokeStyle=g.fillStyle;
     function branch(x,y,a,length,depth) {
@@ -152,6 +191,10 @@
     const seconds = reduced.matches ? 0 : hour*3600;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
+    view.x=reduced.matches ? 0 : mix(view.x,aimX,.22);
+    view.y=reduced.matches ? 0 : mix(view.y,aimY,.22);
+    const px=view.x*Math.min(1,w/920);
+    const py=view.y;
     const scale = Math.min(devicePixelRatio,2);
     if (canvas.width!==Math.round(w*scale) || canvas.height!==Math.round(h*scale)) {
       canvas.width=Math.round(w*scale);
@@ -180,8 +223,8 @@
     }
     function orb(t, moon) {
       if (t<-.06 || t>1.06) return;
-      const x=w*(moon ? .16+.68*t : .12+.76*t);
-      const y=h*(.77-.57*Math.sin(Math.PI*t));
+      const x=px*3+w*(moon ? .16+.68*t : .12+.76*t);
+      const y=py*2+h*(.77-.57*Math.sin(Math.PI*t));
       const radius=Math.min(h*(moon ? .046:.037),w*.045);
       const glow = ctx.createRadialGradient(x,y,radius,x,y,radius*7);
       glow.addColorStop(0,moon?'#ceeaff77':'#fff9becc');
@@ -210,14 +253,37 @@
       const shift=(seconds/(i?240:360)%1)*width;
       ctx.globalAlpha=(i ? .74:.61)*(1-.66*night);
       const pattern=ctx.createPattern(tile,'repeat-x');
-      pattern.setTransform(new DOMMatrix().translate(shift,h*(i ? .37:-.06))
+      pattern.setTransform(new DOMMatrix().translate(shift+px*(i?21:8),py*(i?8:3)+h*(i ? .37:-.06))
         .scale(width/tile.width,h*(i ? .405:.8)/tile.height));
       ctx.fillStyle=pattern;
       ctx.fillRect(0,0,w,h*.79);
     }
     // Mirror the actual sky in moving horizontal strips below the bank.
     ctx.globalAlpha=1;
-    const lake=h*.795;
+    const lake=h*.795+py*4;
+    landscape(w,h);
+    ctx.globalAlpha=.83+.17*night;
+    ctx.drawImage(shore,px*13-15,py*4,w+30,h);
+    ctx.globalAlpha=1;
+    // Lamps get brighter at dusk and share the shoreline's reflection.
+    for (const fraction of [.11,.38,.67,.88]) {
+      const x=fraction*(w+30)+px*13-15, y=lake-h*.116;
+      ctx.strokeStyle='#182530';
+      ctx.lineWidth=1.6;
+      ctx.beginPath();
+      ctx.moveTo(x,lake-3);
+      ctx.lineTo(x,y+6);
+      ctx.lineTo(x+9,y);
+      ctx.stroke();
+      const power=clamp((Math.abs(hour-12.25)-4.7)/1.3);
+      ctx.globalAlpha=power;
+      const lamp=ctx.createRadialGradient(x+9,y,0,x+9,y,13);
+      lamp.addColorStop(0,'#ffda79');
+      lamp.addColorStop(1,'#ffad3300');
+      disc(x+9,y,13,lamp);
+      disc(x+9,y,2,'#fffad0');
+      ctx.globalAlpha=1;
+    }
     const sy=canvas.height/h;
     const base=Math.floor(lake*sy)-reflection.height;
     reflection.getContext('2d').drawImage(canvas,0,-base);
@@ -225,13 +291,12 @@
       const ripple=Math.sin(y*4+seconds*1.9)+Math.sin(y*1.3-seconds);
       const dx=ripple*(1+y*.09);
       ctx.drawImage(reflection,0,(lake-4-y*1.32+ripple)*sy-base,canvas.width,2*sy,
-        dx-24,lake+y,w+48,2);
+        dx-24+px*y*.035,lake+y,w+48,2);
     }
     ctx.fillStyle='#11233855';
     ctx.fillRect(0,lake,w,h-lake);
-    landscape(w,h);
-    ctx.globalAlpha=.83+.17*night;
-    ctx.drawImage(shore,0,0,w,h);
+    const margin=Math.min(w*.055,48);
+    ctx.drawImage(leaves,view.x*margin-margin,py*15-16,w+2*margin,h+32);
     ctx.globalAlpha=1;
     canvas.classList.add('ready');
   }
