@@ -44,7 +44,7 @@ def page(name, title, hero, content, kind):
 <script defer src="{prefix}{js}"></script></head>
 <body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">舒云</a>
-<nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}courses.html">专业选修课</a><a href="{prefix}about.html">关于</a>
+<nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}about.html">关于</a>
 <button id="theme" aria-label="切换明暗主题">☾</button>
 <button id="trail-toggle" popovertarget="trail-panel" aria-label="流光设置" title="流光设置">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -96,7 +96,8 @@ def discussion(slug):
 
 items = []
 links = {}
-categories = sorted({p[3] for p in posts})
+elective = '专业选修课'
+categories = sorted({p[3] for p in posts} | {elective})
 for published, slug, title, category, summary, body, toc in posts:
     text = ''.join(Text(body).parts)
     minutes = max(1, ceil(len(''.join(text.split())) / 350))
@@ -110,12 +111,6 @@ for published, slug, title, category, summary, body, toc in posts:
 <div class="meta">{category}　/　<time>{published}</time>　·　{minutes} 分钟</div>
 <h3><a href="{links[slug]}">{title}</a></h3><p>{summary}</p>
 <template>{escape(text)}</template></section>""")
-
-buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
-page('index.html', '首页', '<h1>舒云</h1><p>记录学习和成长。</p>', f"""
-<div id="posts"><h2>文章 <small>{len(posts)}</small></h2><input type="search" placeholder="搜索标题或正文" aria-label="搜索文章"></div>
-<div id="categories"><button data-filter="" aria-pressed="true">全部</button>{buttons}</div>
-{''.join(items)}<p id="empty" hidden>没有找到相关文章，试试其他关键词。</p>""", 'home')
 
 reading = ''.join(f'<li><a href="{links[slug]}">{title}</a></li>'
                   for _, slug, title, *_ in posts if slug in ('walk', 'blog', 'notes'))
@@ -142,10 +137,10 @@ overview = ''.join(
     f'<li><a href="{cv}#ch{number}"><b>{number}</b>{title} ↗</a><p>{summary}</p></li>'
     for number, title, summary in chapters
 )
-page('courses.html', '专业选修课', '<h1>专业选修课</h1>', f"""
+course_version = page('courses.html', '计算机视觉', '<span>专业选修课</span><h1>计算机视觉</h1>', f"""
 <div class="course">
 <small>COMPUTER VISION</small>
-<h2>计算机视觉</h2>
+<h2>期末复习指南</h2>
 <p>相机如何把三维世界投到平面上？怎样在连续画面里跟踪同一个人？这九章从成像和特征匹配讲起，逐步进入目标检测、视频理解和图文匹配。</p>
 <div class="study"><strong>期末复习重点</strong>
 <p>按资料中的考试提示，选择与填空约占 70%，大题约占 30%。建议先看第 10–13 章，练习画模型结构、解释各步作用，再回顾前五章的公式和算法流程。</p>
@@ -160,3 +155,16 @@ page('courses.html', '专业选修课', '<h1>专业选修课</h1>', f"""
 <a href="{asset('courses/cv.zip')}" download="计算机视觉期末复习网页资料包.zip">下载完整资料包 ↓</a></div>
 <p>资料包约 1 MB，含离线网页、Markdown 正文、JSON 数据和 13 张示意图。</p>
 </div>""", "courses")
+
+chapter_text = ' '.join(f'{title} {summary}' for _, title, summary in chapters)
+items.insert(0, f"""<section data-category="{elective}">
+<div class="meta">{elective}　/　期末复习指南</div>
+<h3><a href="courses.html?v={course_version}">计算机视觉</a></h3>
+<p>九章知识点、考试重点与 142 道自测题，附模拟卷和离线资料包。</p>
+<template>{escape(chapter_text)}</template></section>""")
+
+buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
+page('index.html', '首页', '<h1>舒云</h1><p>记录学习和成长。</p>', f"""
+<div id="posts"><h2>文章 <small>{len(items)}</small></h2><input type="search" placeholder="搜索标题或正文" aria-label="搜索文章"></div>
+<div id="categories"><button data-filter="" aria-pressed="true">全部</button>{buttons}</div>
+{''.join(items)}<p id="empty" hidden>没有找到相关文章，试试其他关键词。</p>""", 'home')
