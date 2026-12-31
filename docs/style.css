@@ -98,3 +98,25 @@ summary {font-weight:bold}
   background:linear-gradient(#03152f66,transparent 32%),radial-gradient(ellipse at center,#08183366,transparent 58%);
 }
 .cover .intro {text-shadow:0 2px 8px #09234099,0 1px 3px #09234077}
+
+#trail-toggle {display:grid;place-items:center;padding:5px}
+#trail-panel {
+  position:fixed;inset:68px 5% auto auto;margin:0;box-sizing:border-box;
+  width:min(350px,90vw);max-height:calc(100dvh - 85px);overflow:auto;
+  padding:16px 23px;border:1px solid var(--line);border-radius:19px;
+  background:var(--paper);color:var(--ink);font-size:15px;
+  box-shadow:0 16px 55px #071d3940;accent-color:var(--blue)
+}
+.trail-row,.trail-row span {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:41px}
+#trail-heading {font-size:19px}
+#trail-panel button {color:var(--blue);padding:0}
+#trail-panel button[aria-label] {font-size:25px;line-height:1;width:28px}
+#trail-panel input {display:block;padding:0;cursor:pointer;margin:0}
+#trail-auto {width:18px;height:18px}
+#trail-color {width:44px;height:30px;border:0;border-radius:6px;overflow:hidden}
+#trail-panel input[type=range] {width:100%;height:22px}
+#trail-panel output {color:var(--blue);font:14px monospace}
+#trail-sample {display:block;width:100%}
+#trail-panel .trail-row:last-child {border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#trail-status {color:var(--muted)}
+@media(max-width:420px){nav {gap:10px}}

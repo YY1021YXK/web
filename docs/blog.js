@@ -5,11 +5,11 @@ function setTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);
   theme.textContent = dark ? '☀' : '☾';
 }
-setTheme(localStorage.getItem('theme') === 'dark');
+try { setTheme(localStorage.getItem('theme') === 'dark'); } catch { setTheme(false); }
 theme.onclick = () => {
   const dark = !document.documentElement.classList.contains('dark');
   setTheme(dark);
-  localStorage.setItem('theme', dark ? 'dark' : 'light');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Session only */ }
 };
 const search = document.querySelector('#posts input');
 if (search) {
@@ -78,29 +78,86 @@ if (contents) {
     while (path.length && now - path[0].time >= lifetime) path.shift();
     if (!path.length) return clear();
     pen.clearRect(0,0,innerWidth,innerHeight);
-    const hour = new Date().getHours();
-    const color = hour < 5 || hour >= 20 ? '141,149,255' :
-      hour < 8 ? '255,146,170' : hour < 16 ? '20,181,221' : '255,138,65';
-    pen.lineCap = 'round';
-    // A soft halo surrounds a tapered colored stroke and a fine luminous core.
-    for (const [width, opacity, rgb] of [[13,.09,color],[7,.18,color],[3.6,.94,color],[1.25,.98,'255,255,245']]) {
-      pen.strokeStyle = 'rgb(' + rgb + ')';
-      for (let i=1; i<path.length; i++) {
-        const a = path[i-1], b = path[i];
-        const strength = 1 - (now-b.time)/lifetime;
-        pen.globalAlpha = opacity * strength ** 1.6;
-        pen.lineWidth = width * strength;
-        pen.beginPath();
-        pen.moveTo(a.x,a.y);
-        pen.lineTo(b.x,b.y);
-        pen.stroke();
-      }
-    }
+    stroke(pen, path, now);
     frame = requestAnimationFrame(paint);
   }
 
+  const panel = document.querySelector('#trail-panel');
+  const auto = panel.querySelector('#trail-auto');
+  const colorInput = panel.querySelector('#trail-color');
+  const widthInput = panel.querySelector('#trail-width');
+  const alpha = panel.querySelector('#trail-alpha');
+  const sample = panel.querySelector('canvas').getContext('2d');
+  const key = 'shuyun.trail.v1';
+
+  function daylightColor() {
+    const hour = new Date().getHours();
+    return hour < 5 || hour >= 20 ? '#8d95ff' :
+      hour < 8 ? '#ff92aa' : hour < 16 ? '#14b5dd' : '#ff8a41';
+  }
+
+  function stroke(context, points, now) {
+    const hex = auto.checked ? daylightColor() : colorInput.value;
+    const color = hex.slice(1).match(/../g).map(v => parseInt(v,16)).join(',');
+    const thickness = widthInput.valueAsNumber / 3.6;
+    context.lineCap = 'round';
+    // A soft halo surrounds a tapered colored stroke and a fine luminous core.
+    for (const [width, opacity, rgb] of [[13,.09,color],[7,.18,color],[3.6,.94,color],[1.25,.98,'255,255,245']]) {
+      context.strokeStyle = 'rgb(' + rgb + ')';
+      for (let i=1; i<points.length; i++) {
+        const a = points[i-1], b = points[i];
+        const strength = 1 - (now-b.time)/lifetime;
+        context.globalAlpha = opacity * strength ** 1.6;
+        context.lineWidth = width * strength * thickness;
+        context.beginPath();
+        context.moveTo(a.x,a.y);
+        context.lineTo(b.x,b.y);
+        context.stroke();
+      }
+    }
+  }
+
+  function updateTrail() {
+    if (auto.checked) colorInput.value = daylightColor();
+    panel.querySelector('#trail-hex').textContent = colorInput.value.toUpperCase();
+    panel.querySelector('#width-value').textContent = widthInput.value + ' px';
+    panel.querySelector('#alpha-value').textContent = alpha.value + '%';
+    layer.style.opacity = sample.canvas.style.opacity = 1 - alpha.valueAsNumber / 100;
+    sample.setTransform(2,0,0,2,0,0);
+    sample.clearRect(0,0,300,74);
+    const curve = Array.from({length:100}, (_,i) => ({
+      x:15+i*2.7, y:37+17*Math.sin(i*.097), time:i*lifetime/100
+    }));
+    stroke(sample,curve,lifetime);
+  }
+
+  function restore(values = {}) {
+    auto.checked = values?.auto !== false;
+    colorInput.value = values?.color || daylightColor();
+    widthInput.value = values?.width ?? 3.6;
+    alpha.value = values?.alpha ?? 0;
+    updateTrail();
+  }
+
+  function save() {
+    updateTrail();
+    try {
+      localStorage.setItem(key, JSON.stringify({auto:auto.checked, color:colorInput.value,
+        width:widthInput.valueAsNumber, alpha:alpha.valueAsNumber}));
+    } catch {
+      panel.querySelector('#trail-status').textContent = '仅在当前页面生效';
+    }
+  }
+  try { restore(JSON.parse(localStorage.getItem(key))); } catch { restore(); }
+  panel.addEventListener('toggle', updateTrail);
+  panel.oninput = event => {
+    if (event.target === colorInput) auto.checked = false;
+    save();
+  };
+  panel.querySelector('#trail-reset').onclick = () => { restore(); save(); };
+
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || event.buttons || motion.matches) return clear();
+    if (event.pointerType !== 'mouse' || event.buttons || motion.matches || alpha.valueAsNumber === 100 || panel.contains(event.target)) return clear();
     const time = performance.now();
     if (path.length && time - path.at(-1).time > 120) path.length = 0;
     if (!layer.isConnected) {

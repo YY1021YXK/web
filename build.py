@@ -45,7 +45,22 @@ def page(name, title, hero, content, kind):
 <body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">舒云</a>
 <nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}about.html">关于</a>
-<button id="theme" aria-label="切换明暗主题">☾</button></nav></header>
+<button id="theme" aria-label="切换明暗主题">☾</button>
+<button id="trail-toggle" popovertarget="trail-panel" aria-label="流光设置" title="流光设置">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+</button></nav></header>
+<div id="trail-panel" popover role="dialog" aria-labelledby="trail-heading">
+<div class="trail-row"><strong id="trail-heading">流光设置</strong><button popovertarget="trail-panel" aria-label="关闭设置">×</button></div>
+<div style="background:linear-gradient(120deg,#101e36,#284366);border-radius:12px;margin:10px 0"><canvas id="trail-sample" width="600" height="148" aria-label="鼠标拖尾样式预览"></canvas></div>
+<label class="trail-row">跟随昼夜配色<input type="checkbox" id="trail-auto" checked></label>
+<label class="trail-row">轨迹颜色<span><output id="trail-hex"></output><input type="color" id="trail-color" aria-label="自选颜色"></span></label>
+<label for="trail-width" class="trail-row">粗细<output id="width-value"></output></label>
+<input type="range" id="trail-width" min="1" max="10" step="0.2">
+<label for="trail-alpha" class="trail-row">透明度<output id="alpha-value"></output></label>
+<input type="range" id="trail-alpha" min="0" max="100">
+<div class="trail-row"><small id="trail-status" role="status">自动保存在本机浏览器</small><button id="trail-reset">恢复默认</button></div>
+</div>
 <main><div class="cover"><img src="{prefix}{sky}" alt="">
 <canvas aria-hidden="true"></canvas><script defer src="{prefix}{animation}"></script>
 <div class="intro">{hero}</div></div>
