@@ -32,6 +32,7 @@ def asset(name):
     return f'{name}?v={version}'
 
 css, js, sky = map(asset, ('style.css', 'blog.js', 'sky.jpg'))
+animation = asset("sky.js")
 
 def page(name, title, hero, content, kind):
     prefix = '../' if kind == 'post' else './'
@@ -46,6 +47,7 @@ def page(name, title, hero, content, kind):
 <nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}about.html">关于</a>
 <button id="theme" aria-label="切换明暗主题">☾</button></nav></header>
 <main><div class="cover"><img src="{prefix}{sky}" alt="">
+<canvas aria-hidden="true"></canvas><script defer src="{prefix}{animation}"></script>
 <div class="intro">{hero}</div></div>
 <div class="board">{content}</div></main>
 <footer>© {author} · <a href="https://github.com/{author}">GitHub ↗</a></footer></body></html>"""

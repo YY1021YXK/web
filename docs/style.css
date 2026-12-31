@@ -92,3 +92,9 @@ summary {font-weight:bold}
 .message p {white-space:pre-wrap}
 #messages {margin:16px 0}
 #waline {--waline-theme-color:var(--blue);--waline-active-color:var(--ink);--waline-white:var(--paper);--waline-color:var(--ink)}
+
+.cover canvas {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cover:has(canvas.ready):after {
+  background:linear-gradient(#03152f66,transparent 32%),radial-gradient(ellipse at center,#08183366,transparent 58%);
+}
+.cover .intro {text-shadow:0 2px 8px #09234099,0 1px 3px #09234077}
