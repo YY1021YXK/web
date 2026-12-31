@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 from html import escape
 from datetime import date
@@ -28,16 +29,17 @@ def page(name, title, content, prefix='./'):
     target = out / name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html,encoding='utf-8')
+    return sha256(html.encode('utf-8')).hexdigest()[:12]
 
 items = []
 categories = sorted({p[3] for p in posts})
 for published, slug, title, category, summary, body, toc in posts:
-    items.append(f"""<section data-category="{category}"><time>{published}</time>
-<div><a class="title" href="posts/{slug}.html">{title}</a><p>{summary}</p></div>
-<small>{category}</small><template>{body}</template></section>""")
-    page(f'posts/{slug}.html', title, f"""<a href="../index.html#posts">← 返回文章</a>
+    version = page(f'posts/{slug}.html', title, f"""<a href="../index.html#posts">← 返回文章</a>
 <h1>{title}</h1><time>{published} · {category}</time>
 <details open><summary>文章目录</summary>{toc}</details><article>{body}</article>""",'../')
+    items.append(f"""<section data-category="{category}"><time>{published}</time>
+<div><a class="title" href="posts/{slug}.html?v={version}">{title}</a><p>{summary}</p></div>
+<small>{category}</small><template>{body}</template></section>""")
 
 buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
 page('index.html','首页',f"""<div class="cover">
