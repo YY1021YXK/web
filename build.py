@@ -44,7 +44,7 @@ def page(name, title, hero, content, kind):
 <script defer src="{prefix}{js}"></script></head>
 <body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">舒云</a>
-<nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}about.html">关于</a>
+<nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}courses.html">专业选修课</a><a href="{prefix}about.html">关于</a>
 <button id="theme" aria-label="切换明暗主题">☾</button>
 <button id="trail-toggle" popovertarget="trail-panel" aria-label="流光设置" title="流光设置">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -125,3 +125,38 @@ page('about.html', '关于我', '<h1>关于我</h1>', f"""<article>
 <p>这个网站用 Markdown 写作，用 Python 生成网页，再交给 GitHub Pages 发布。首页的天空照片也出现在一篇插图笔记里。</p>
 <h2>第一次来，可以从这几篇读起</h2><ul>{reading}</ul>
 <a class="back" href="https://github.com/{author}">我的 GitHub ↗</a></article>""", 'about')
+
+cv = asset('courses/cv.html')
+chapters = [
+    ('01', '摄影几何与相机模型', '外参把世界坐标转换到相机坐标，透视投影再用深度归一化，最后通过内参得到像素位置。'),
+    ('02', '兴趣点检测与描述', 'Harris 用窗口沿不同方向移动时的灰度变化找角点。SIFT 在多个尺度上找关键点，再用局部梯度描述它们。'),
+    ('04', '拟合与对齐', '匹配点中混有误匹配时，RANSAC 反复抽样估计模型，按重投影误差筛选内点，再用内点重新拟合。'),
+    ('07', 'Canny 边缘检测', '高斯平滑后计算梯度，沿梯度方向做非极大值抑制来细化边缘，再用双阈值和连通性保留可信的弱边缘。'),
+    ('09', '特征跟踪与光流', '单个像素的亮度变化不足以确定二维速度。Lucas–Kanade 假设邻域内运动一致，用多个像素联合求解。'),
+    ('10', 'R-CNN 目标检测', '从候选框提取特征，判断类别并修正位置。用 IoU 衡量框的重叠程度，再用非极大值抑制去掉重复检测。'),
+    ('11', '视频理解与行为识别', '单帧能看到姿态，连续帧才能区分起身和坐下。I3D 把二维卷积核扩展到时间维度，同时学习外观和运动。'),
+    ('12', '图像分割', '语义分割给每个像素分类，实例分割还要区分同类个体。U-Net 通过跳跃连接把浅层空间细节传给解码器。'),
+    ('13', '视觉语言模型', 'CLIP 将图像和文本映射到同一特征空间。零样本分类时，把类别写成提示语，选出与图像最相似的一项。'),
+]
+overview = ''.join(
+    f'<li><a href="{cv}#ch{number}"><b>{number}</b>{title} ↗</a><p>{summary}</p></li>'
+    for number, title, summary in chapters
+)
+page('courses.html', '专业选修课', '<h1>专业选修课</h1>', f"""
+<div class="course">
+<small>COMPUTER VISION</small>
+<h2>计算机视觉</h2>
+<p>相机如何把三维世界投到平面上？怎样在连续画面里跟踪同一个人？这九章从成像和特征匹配讲起，逐步进入目标检测、视频理解和图文匹配。</p>
+<div class="study"><strong>期末复习重点</strong>
+<p>按资料中的考试提示，选择与填空约占 70%，大题约占 30%。建议先看第 10–13 章，练习画模型结构、解释各步作用，再回顾前五章的公式和算法流程。</p>
+<a href="{cv}#check">78 条考点清单</a> · <a href="{cv}#quick">考前十分钟速记</a></div>
+<h3>章节概览</h3>
+<ul class="chapters">{overview}</ul>
+<h3>补充知识与练习</h3>
+<p><a href="{cv}#extra">滤波与频域</a>　比较平滑与锐化对图像细节的影响，结合图像金字塔理解多尺度处理，再看 JPEG 如何利用频率信息压缩图像。</p>
+<p><a href="{cv}#quiz">142 道自测题</a>　先做一组 10 题，核对答案后回到对应章节查漏补缺。</p>
+<p><a href="{cv}#big">10 道专项大题与模拟卷</a>　重点练习 R-CNN、U-Net、3D 卷积和 CLIP，按输入、处理流程、输出组织答案。</p>
+<div class="actions"><a href="{cv}">进入复习知识库 →</a>
+<a href="{asset('courses/cv.zip')}" download="计算机视觉期末复习网页资料包.zip">下载完整资料包 ↓</a></div>
+<p>资料包约 1 MB，含离线网页、Markdown 正文、JSON 数据和 13 张示意图。</p>
+</div>""", "courses")

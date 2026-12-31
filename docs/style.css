@@ -120,3 +120,29 @@ summary {font-weight:bold}
 #trail-panel .trail-row:last-child {border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 #trail-status {color:var(--muted)}
 @media(max-width:420px){nav {gap:10px}}
+
+.course small {letter-spacing:.18em;color:var(--blue);font-weight:600}
+.course h2 {font: bold 32px/1.6 var(--serif)}
+.course p {color:var(--muted);margin:10px 0}
+.course .actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.course .actions a {padding:9px 18px;border-radius:9px;background:var(--wash);color:var(--blue)}
+.course .actions a:first-child {background:var(--blue);color:var(--paper)}
+.course a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+ header {padding:16px 3%}
+ header nav {font-size:14px;gap:6px}
+ header .brand {letter-spacing:0;font-size:19px}
+ header #theme,header #trail-toggle {width:26px;padding:0}
+}
+@media(max-width:355px){
+ header nav {gap:4px;font-size:13px}
+ header .brand {font-size:17px}
+}
+.course a,.chapters b {color:var(--blue);font-weight:600}
+.course .study {background:var(--wash);padding:18px 22px;border-radius:12px;margin-top:20px}
+.course h3 {margin:30px 0 12px;font-size:22px}
+.chapters {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:32px}
+.chapters li {padding:16px 0;border-top:1px solid var(--line)}
+.chapters b {margin-right:12px;font-variant-numeric:tabular-nums}
+.chapters p {margin:6px 0 0;font-size:15px}
+.course .actions+p {font-size:14px}
