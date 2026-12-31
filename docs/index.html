@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · YY1021YXK</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./blog.js"></script>
+<header><a class="brand" href="./index.html">YY1021YXK<b>.</b></a>
+<nav><a href="./index.html#posts">文章</a><a href="./index.html#categories">分类</a><a href="./about.html">关于</a>
+<button id="theme" aria-label="切换明暗主题">☾</button></nav></header>
+<main><img class="banner" src="landscape.png" alt="落日映在群山之间的湖面上">
+<h1>山湖手记</h1><p class="intro">记录学习、做过的项目和生活里的小事。</p>
+<div id="posts"><h2>文章</h2><input type="search" placeholder="搜索文章…" aria-label="搜索文章"></div>
+<div id="categories"><button data-filter="" aria-pressed="true">全部</button><button data-filter="学习笔记">学习笔记</button><button data-filter="生活">生活</button><button data-filter="项目">项目</button></div>
+<section data-category="学习笔记"><time>2026-12-28</time>
+<div><a class="title" href="posts/notes.html">如何把课堂笔记整理成复习提纲</a><p>用三个问题把一页笔记变成一份可以自测的提纲。</p></div>
+<small>学习笔记</small><template><h2 id="_1">先写问题</h2>
+<p>合上课本，试着写出这节课最想弄清楚的三个问题。比如学完二分查找，可以问自己，为什么每次都能排除一半的候选范围？</p>
+<h2 id="_2">用例子检查理解</h2>
+<p>拿一组只有五个元素的有序数组，手动走一遍查找过程。再试一次目标值不存在的情况，看看循环在哪里结束。</p>
+<h2 id="_3">留下复习线索</h2>
+<p>把卡住的步骤记在问题下面。下次复习时先遮住答案，重新推导一遍。</p></template></section><section data-category="项目"><time>2026-12-20</time>
+<div><a class="title" href="posts/blog.html">从一篇 Markdown 到个人博客</a><p>记录这个博客如何把一份文本变成网页。</p></div>
+<small>项目</small><template><h2 id="_1">写下第一篇文章</h2>
+<p>文章开头写标题、日期、分类和简介。正文用 Markdown 排版，两个井号可以标记小标题。</p>
+<h2 id="_2">生成网页</h2>
+<p>在项目目录运行下面的命令，首页和文章页就会一起更新。</p>
+<pre><code class="language-sh">python build.py
+</code></pre>
+<h2 id="_3">本地预览</h2>
+<p>打开 docs 目录下的 index.html，试试按分类筛选文章。</p></template></section><section data-category="生活"><time>2026-12-12</time>
+<div><a class="title" href="posts/walk.html">傍晚的湖边</a><p>一次散步，和水面上慢慢变窄的光。</p></div>
+<small>生活</small><template><h2 id="_1">日落前</h2>
+<p>走到湖边时，太阳还挂在山脊上。风吹过来，水面上的光被切成许多细小的亮片。</p>
+<h2 id="_2">回程</h2>
+<p>沿着岸边绕了一圈，再回头看，湖面已经暗了。远处的路灯刚亮，倒影比树影长了一截。</p></template></section><p id="empty" hidden>没有找到相关文章，试试其他关键词。</p></main><footer>© YY1021YXK · <a href="https://github.com/YY1021YXK">GitHub ↗</a></footer></html>
