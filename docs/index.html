@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>首页 · 舒云</title>
 <link rel="stylesheet" href="./style.css?v=e23e240e3486">
-<script defer src="./blog.js?v=9ca7cde9e6de"></script></head>
+<script defer src="./blog.js?v=1bcd17b23e67"></script></head>
 <body class="home">
 <header><a class="brand" href="./index.html">舒云</a>
 <nav><a href="./index.html#posts">文章</a><a href="./index.html#categories">分类</a><a href="./about.html">关于</a>
@@ -16,7 +16,7 @@
 <div id="categories"><button data-filter="" aria-pressed="true">全部</button><button data-filter="学习笔记">学习笔记</button><button data-filter="生活">生活</button><button data-filter="项目">项目</button></div>
 <section data-category="学习笔记">
 <div class="meta">学习笔记　/　<time>2026-12-31</time>　·　2 分钟</div>
-<h3><a href="posts/windows.html?v=6c6571e06436">Python 明明装好了，为什么找不到 build.py？</a></h3><p>在 Windows 上运行博客脚本时，我同时遇到了文件名拼错和目录不对两个问题。</p>
+<h3><a href="posts/windows.html?v=43872c1136ff">Python 明明装好了，为什么找不到 build.py？</a></h3><p>在 Windows 上运行博客脚本时，我同时遇到了文件名拼错和目录不对两个问题。</p>
 <template>先读报错里的路径
 那次我先运行了 pip install markdown。终端告诉我 Requirement already satisfied，接着运行脚本，却又出现了 No such file or directory。
 我把当时的命令重新看了一遍：
@@ -40,7 +40,7 @@ start docs\index.html
 
 现在日常写文章已经用不上这几条命令了。想改首页布局、先在自己的电脑上看看效果时，它们仍然很方便。</template></section><section data-category="项目">
 <div class="meta">项目　/　<time>2026-12-31</time>　·　3 分钟</div>
-<h3><a href="posts/publish.html?v=323877bf32ba">五个绿色对勾，为什么文章还是旧的？</a></h3><p>GitHub Pages 连续部署成功，改过的文章却没出现。最后在文件路径里找到了两层重复的目录。</p>
+<h3><a href="posts/publish.html?v=8263e477b518">五个绿色对勾，为什么文章还是旧的？</a></h3><p>GitHub Pages 连续部署成功，改过的文章却没出现。最后在文件路径里找到了两层重复的目录。</p>
 <template>先看绿色对勾旁边的字
 那天我改了文章的摘要和正文，打开 Actions，前后五次运行都是绿色。再点开博客，文章还是老样子。
 回头看截图，最有用的线索就在对勾旁边。五行写的都是 pages build and deployment，左侧也只有这一个名字。我刚加的工作流叫 Publish blog，它一次都没出现过。
@@ -60,7 +60,7 @@ deploy 把刚生成的 docs 目录发布到 GitHub Pages。
 下次我会这样查
 先在 Actions 找到对应提交，核对工作流名字。再分别看 build 和 deploy，哪一步出现红叉就展开哪一步的日志。如果两步都成功，首页也变了，只有文章里没变，那就轮到检查浏览器缓存了。</template></section><section data-category="学习笔记">
 <div class="meta">学习笔记　/　<time>2026-12-31</time>　·　2 分钟</div>
-<h3><a href="posts/images.html?v=2773e23b292c">给博客插一张图，路径该从哪里算？</a></h3><p>用「舒云」的封面做一次练习，弄清文章里的 ../ 到底退回了哪一层。</p>
+<h3><a href="posts/images.html?v=80701204524c">给博客插一张图，路径该从哪里算？</a></h3><p>用「舒云」的封面做一次练习，弄清文章里的 ../ 到底退回了哪一层。</p>
 <template>先借用首页的天空
 首页那张有白云和路灯的照片放在 docs/sky.jpg。我想让它也出现在文章里，不用再上传一遍，写下面这一行就行：
 ![蓝天、白云和路灯](../sky.jpg)
@@ -82,7 +82,7 @@ docs/
 GitHub 预览 Markdown 时，从源文件的位置找图片。发布后的浏览器则从文章网页的位置找。两条路径的起点不同，所以我会打开发布后的文章再检查一次。
 如果图片仍然没出现，可以在文章页右键图片，选择在新标签页中打开。检查地址有没有漏掉项目名 /web/，再看看文件名大小写是否一致。比如 sky.jpg 和 Sky.JPG 在网站上可能指向不同文件。</template></section><section data-category="项目">
 <div class="meta">项目　/　<time>2026-12-31</time>　·　2 分钟</div>
-<h3><a href="posts/cache.html?v=ca6c6766f31a">首页叫《不着急》，点进去却是《傍晚的湖边》</a></h3><p>同一篇文章出现两个标题。一次强制刷新帮我找到了原因，也让我改了首页的链接。</p>
+<h3><a href="posts/cache.html?v=1d61135d0660">首页叫《不着急》，点进去却是《傍晚的湖边》</a></h3><p>同一篇文章出现两个标题。一次强制刷新帮我找到了原因，也让我改了首页的链接。</p>
 <template>两张截图
 首页的列表里，日期旁边已经写着「不着急」。点进去，大标题却还是「傍晚的湖边」。往下看，正文第一句是我改过的「曾经总觉得，努力就应该有所回报」。
 如果只看详情页，我大概还会回去检查自己有没有点保存。把两个页面放在一起，问题就小了很多。首页已经读到了新标题，剩下要查的是详情页。
@@ -99,7 +99,7 @@ posts/walk.html?v=def456
 这次改动只管从新版首页点进去的链接。收藏夹里的旧地址、一直开着的标签页，都不会自己换成新地址。遇到内容对不上的时候，我会先确认自己打开的是哪一页。
 查看这次改动</template></section><section data-category="学习笔记">
 <div class="meta">学习笔记　/　<time>2026-12-28</time>　·　1 分钟</div>
-<h3><a href="posts/notes.html?v=5c9a363343d4">如何把课堂笔记整理成复习提纲</a></h3><p>用三个问题把一页笔记变成一份可以自测的提纲。</p>
+<h3><a href="posts/notes.html?v=b4e6bc9135ab">如何把课堂笔记整理成复习提纲</a></h3><p>用三个问题把一页笔记变成一份可以自测的提纲。</p>
 <template>先写问题
 合上课本，试着写出这节课最想弄清楚的三个问题。比如学完二分查找，可以问自己，为什么每次都能排除一半的候选范围？
 用例子检查理解
@@ -107,7 +107,7 @@ posts/walk.html?v=def456
 留下复习线索
 把卡住的步骤记在问题下面。下次复习时先遮住答案，重新推导一遍。</template></section><section data-category="项目">
 <div class="meta">项目　/　<time>2026-12-20</time>　·　2 分钟</div>
-<h3><a href="posts/blog.html?v=7c4615227cdf">从一篇 Markdown 到个人博客</a></h3><p>从 posts 里的草稿到读者打开的网页，跟着一篇文章走一遍「舒云」的目录。</p>
+<h3><a href="posts/blog.html?v=14fffac48b24">从一篇 Markdown 到个人博客</a></h3><p>从 posts 里的草稿到读者打开的网页，跟着一篇文章走一遍「舒云」的目录。</p>
 <template>一篇文章有两个地址
 拿《不着急》来说，我在 GitHub 上编辑的是 posts/walk.md，读者打开的却是 posts/walk.html。文章改过名字，网址里依然留着最初的 walk。
 这是因为生成网页时，脚本把文件名用作地址，把文章里的 title 用作标题。以后想换个标题，保留文件名，之前分享出去的链接就还能用。
@@ -134,7 +134,7 @@ build.py 逐篇读取 Markdown，把正文转换为 HTML，再按日期从新到
 最初我在项目目录里运行 python build.py，然后打开 docs/index.html 检查效果。后来我直接在 GitHub 上改文章，才发现中间少了这一步。
 12 月 31 日更新：现在由 GitHub Actions 运行构建脚本。平时写文章，只要把 Markdown 提交到 main 就可以了。</template></section><section data-category="生活">
 <div class="meta">生活　/　<time>2026-12-12</time>　·　1 分钟</div>
-<h3><a href="posts/walk.html?v=928f5ae5d35f">不着急</a></h3><p>慢慢走，便是</p>
+<h3><a href="posts/walk.html?v=f83f1c0d720c">不着急</a></h3><p>慢慢走，便是</p>
 <template>曾经总觉得，努力就应该有所回报，付出就应该看见结果。
 于是急着赶路，急着证明自己，生怕慢了一步，就错过了什么。
 后来经历了一些起落，也渐渐明白，人生并不是每一步都有答案。
