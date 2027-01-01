@@ -178,7 +178,7 @@ for label, source, url in experiences:
 <template>{escape(label.replace(" · ", ""))} {escape(url)}</template></section>""")
 
 buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
-page('index.html', '首页', '<h1>舒云</h1><p>记录学习和成长。</p>', f"""
+page('index.html', '首页', '<h1>舒云</h1><svg class="cloud-mark" aria-hidden="true" viewBox="0 0 200 22" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 14h79m34 0h79" opacity=".65"/><path d="M90 14h15q5 0 5-4a4 4 0 0 0-5-4A7 7 0 0 0 92 9a4 4 0 0 0-4 7q2 2 6 2h20M98 10h4" stroke-width="1.5"/></svg><p><span id="motto">记录学习和成长。</span></p>', f"""
 <div id="posts"><h2>文章 <small>{len(items)}</small></h2><input type="search" placeholder="搜索标题或正文" aria-label="搜索文章"></div>
 <div id="categories"><button data-filter="" aria-pressed="true">全部</button>{buttons}</div>
 {''.join(items)}<p id="empty" role="status" hidden>没有找到相关文章，试试其他关键词。</p>""", 'home')

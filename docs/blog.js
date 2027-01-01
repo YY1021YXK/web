@@ -266,3 +266,35 @@ if (siteClock) {
   document.addEventListener('visibilitychange', tick);
   tick();
 }
+
+const motto = document.querySelector('#motto');
+if (motto && motto.animate) {
+  const lines = [motto.textContent, '慢慢走，便是。', '尽兴而行，尽力而为。', '山高路远，来日方长。'];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let timer;
+  function rotateMotto() {
+    clearTimeout(timer);
+    for (const effect of motto.getAnimations()) effect.cancel();
+    if (reducedMotion.matches) {
+      index = 0;
+      motto.textContent = lines[0];
+      return;
+    }
+    if (document.hidden) return;
+    timer = setTimeout(() => {
+      const fade = motto.animate([{opacity:1}, {opacity:0}], 400);
+      fade.onfinish = () => {
+        index = (index + 1) % lines.length;
+        motto.textContent = lines[index];
+        const count = lines[index].length;
+        const reveal = motto.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}],
+          {duration:count*155, easing:'steps(' + count + ', end)'});
+        reveal.onfinish = rotateMotto;
+      };
+    }, 3600);
+  }
+  reducedMotion.addEventListener('change', rotateMotto);
+  document.addEventListener('visibilitychange', rotateMotto);
+  rotateMotto();
+}
