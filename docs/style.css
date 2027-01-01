@@ -196,3 +196,31 @@ section.experience {padding:20px 0}
 .experience a:after {content:""}
 .experience span {color:var(--blue);font-size:.85em}
 .home .board {margin-top:-34px}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-text-in {
+    from { opacity: 0; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .intro,
+  .board :where(#posts, #categories),
+  .board > section,
+  .board > :where(article, .course) > :where(:not(script)),
+  .board > aside {
+    animation: page-text-in 480ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: var(--entry-delay, 110ms);
+  }
+
+  .intro { --entry-delay: 0ms; }
+  .board #categories { --entry-delay: 145ms; }
+  .board > section:first-of-type { --entry-delay: 175ms; }
+  .board > section:nth-of-type(2),
+  .board > :is(article, .course) > :nth-child(2) { --entry-delay: 210ms; }
+  .board > section:nth-of-type(n+3),
+  .board > :is(article, .course) > :nth-child(n+3),
+  .board > aside { --entry-delay: 250ms; }
+
+  /* Keep keyboard focus visible even when it moves during the entrance. */
+  .board :focus-within { animation: none; }
+}
