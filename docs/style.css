@@ -183,3 +183,4 @@ section.experience {padding:20px 0}
 .experience h3 {margin:5px 0 0;font-size:21px}
 .experience a:after {content:""}
 .experience span {color:var(--blue);font-size:.85em}
+.home .board {margin-top:-34px}

@@ -32,7 +32,7 @@
     const g=tile.getContext('2d');
     const image=g.createImageData(w,h);
     const density=new Float32Array(w*h);
-    const octaves=[1,2,4,8,16,32,64].map(f=>[f,Math.pow(f,-.88)]);
+    const octaves=[1,2,4,8,16,32,64].map(f=>[f,Math.pow(f,-.82)]);
     for(let y=0;y<h;y++) {
       for(let x=0;x<w;x++) {
         const u=x/w, v=y/h;
@@ -41,7 +41,7 @@
         for(const [f,weight] of octaves) {
           n+=noise(u*frequency*f,offset+(v*frequency*.55+warp*.64)*f,frequency*f)*weight;
         }
-        density[y*w+x]=n-1.12-.6*Math.pow(2*v-1,4);
+        density[y*w+x]=n-1.17-.6*Math.pow(2*v-1,4);
       }
     }
     let lastTint='';
@@ -51,7 +51,8 @@
       for(let i=0;i<density.length;i++) {
         const n=density[i];
         const edge=n-(density[i+w*9]??n);
-        const t=clamp(.76-n*1.45+edge*1.65);
+        const rim=n-(density[i+w*2]??n);
+        const t=clamp(.79-n*1.52+edge*1.55+rim*1.6);
         for(let k=0;k<3;k++) image.data[i*4+k]=mix(shadow[k],light[k],t);
         image.data[i*4+3]=255*ease(clamp(n*4+.31))*clamp(Math.sin(Math.PI*Math.floor(i/w)/h)*4);
       }
@@ -185,6 +186,57 @@
     ctx.arc(x,y,r,0,tau);
     ctx.fill();
   }
+  // The flock crosses in loose formation, alternating flaps with glides.
+  const flock = [[0,0,1],[-25,-12,.81],[-42,9,.9],[-64,-17,.7],[-84,16,.76]];
+  function birds(w,h,t,night,px) {
+    if (night>=1 || reduced.matches) return;
+    const flight=((t+6)%46)/25;
+    if (flight>1) return;
+    const size=Math.min(1,w/650+.32);
+    ctx.save();
+    ctx.fillStyle='#142338';
+    flock.forEach(([dx,dy,s],i)=>{
+      const phase=t+i*1.73;
+      const x=flight*(w+160)-24+dx*size+px*12;
+      const y=h*(.37-.092*Math.sin(flight*Math.PI))+dy*size+4*Math.sin(phase*.92);
+      const beat=Math.sin(phase*12)*clamp(1.4+2*Math.sin(phase*1.6));
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(s*size,s*size);
+      ctx.rotate(.1*Math.sin(phase));
+      ctx.globalAlpha=(1-night)*.8;
+      for(const side of [-1,1]) {
+        ctx.save();
+        ctx.scale(side,1);
+        ctx.beginPath();
+        ctx.moveTo(-1,0);
+        ctx.quadraticCurveTo(3,-3+beat*3,8,-2+beat*5);
+        ctx.quadraticCurveTo(3,-1+beat*3,0,1.6);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  function wavelets(w,depth,lake,t,night) {
+    ctx.save();
+    ctx.fillStyle=night>.6?'#b8deff':'#fff5da';
+    for(let i=0;i<w*.36;i++) {
+      const d=((i*.618034)%1)**1.6;
+      const phase=i*9.37+t*(1.6+d);
+      const x=(i*157.39)%w+Math.sin(phase*.55)*(2+6*d);
+      const y=lake+2+d*(depth-5)+Math.sin(phase)*1.1;
+      const length=(3+20*d)*(1+.48*Math.cos(phase));
+      ctx.globalAlpha=(.10+.23*d)*(1+Math.sin(phase))*.65;
+      ctx.beginPath();
+      ctx.ellipse(x,y,length,.4+d*.58,0,0,tau);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function draw() {
     const now = new Date();
     const hour = now.getHours()+now.getMinutes()/60+now.getSeconds()/3600+now.getMilliseconds()/3600000;
@@ -258,6 +310,7 @@
       ctx.fillStyle=pattern;
       ctx.fillRect(0,0,w,h*.79);
     }
+    birds(w,h,performance.now()/1000,night,px);
     // Mirror the actual sky in moving horizontal strips below the bank.
     ctx.globalAlpha=1;
     const lake=h*.795+py*4;
@@ -289,12 +342,13 @@
     reflection.getContext('2d').drawImage(canvas,0,-base);
     for(let y=0;y<h-lake;y+=1.5) {
       const ripple=Math.sin(y*4+seconds*1.9)+Math.sin(y*1.3-seconds);
-      const dx=ripple*(1+y*.09);
+      const dx=ripple*(.65+y*.082)+Math.sin(y*.58-seconds*2.1)*2;
       ctx.drawImage(reflection,0,(lake-4-y*1.32+ripple)*sy-base,canvas.width,2*sy,
-        dx-24+px*y*.035,lake+y,w+48,2);
+        dx-16+px*y*.035,lake+y,w+32,2);
     }
     ctx.fillStyle='#11233855';
     ctx.fillRect(0,lake,w,h-lake);
+    wavelets(w,h-lake,lake,seconds,night);
     const margin=Math.min(w*.055,48);
     ctx.drawImage(leaves,view.x*margin-margin,py*15-16,w+2*margin,h+32);
     ctx.globalAlpha=1;
