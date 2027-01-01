@@ -44,6 +44,7 @@ def page(name, title, hero, content, kind):
 <script defer src="{prefix}{js}"></script></head>
 <body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">舒云</a>
+<time id="site-clock" hidden></time>
 <nav><a href="{prefix}index.html#posts">文章</a><a href="{prefix}index.html#categories">分类</a><a href="{prefix}about.html">关于</a>
 <button id="theme" aria-label="切换明暗主题">☾</button>
 <button id="trail-toggle" popovertarget="trail-panel" aria-label="流光设置" title="流光设置">

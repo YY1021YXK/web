@@ -246,3 +246,22 @@ if (contents) {
   for (const event of ['resize','blur','pointerdown','scroll']) window.addEventListener(event,clear);
   motion.addEventListener('change',clear);
 })();
+
+const siteClock = document.querySelector('#site-clock');
+if (siteClock) {
+  const pad = value => String(value).padStart(2, '0');
+  let timer;
+  function tick() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const now = new Date();
+    const day = [now.getFullYear(), pad(now.getMonth()+1), pad(now.getDate())].join('-');
+    const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad).join(':');
+    siteClock.dateTime = day + 'T' + time;
+    siteClock.textContent = day + '  星期' + '日一二三四五六'[now.getDay()] + '    ' + time;
+    siteClock.hidden = false;
+    timer = setTimeout(tick, 1000 - now.getMilliseconds());
+  }
+  document.addEventListener('visibilitychange', tick);
+  tick();
+}

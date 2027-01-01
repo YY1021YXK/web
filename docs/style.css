@@ -152,3 +152,14 @@ select,textarea,kbd,samp {font-family:var(--serif)}
 
 .home .board :is(h2,small,input,button,.meta,time,h3,a,p),
 .home #posts input::placeholder {font-family:var(--serif)}
+
+header {text-shadow:0 1px 4px #092340aa}
+#site-clock {
+  margin:0 auto 0 18px;padding-left:18px;border-left:1px solid #ffffff80;
+  font-size:16px;letter-spacing:.035em;font-variant-numeric:tabular-nums;
+  white-space:pre;line-height:1.4;
+}
+@media(max-width:680px){
+  header {flex-wrap:wrap}
+  #site-clock {order:1;width:100%;margin:5px 0 0;padding:0;border:0;font-size:14px}
+}
