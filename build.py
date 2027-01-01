@@ -98,7 +98,7 @@ def discussion(slug):
 items = []
 links = {}
 elective = '专业选修课'
-categories = sorted({p[3] for p in posts} | {elective})
+categories = sorted({p[3] for p in posts} | {elective, '保研经验分享'})
 for published, slug, title, category, summary, body, toc in posts:
     text = ''.join(Text(body).parts)
     minutes = max(1, ceil(len(''.join(text.split())) / 350))
@@ -169,4 +169,4 @@ buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
 page('index.html', '首页', '<h1>舒云</h1><p>记录学习和成长。</p>', f"""
 <div id="posts"><h2>文章 <small>{len(items)}</small></h2><input type="search" placeholder="搜索标题或正文" aria-label="搜索文章"></div>
 <div id="categories"><button data-filter="" aria-pressed="true">全部</button>{buttons}</div>
-{''.join(items)}<p id="empty" hidden>没有找到相关文章，试试其他关键词。</p>""", 'home')
+{''.join(items)}<p id="empty" role="status" hidden>没有找到相关文章，试试其他关键词。</p>""", 'home')
