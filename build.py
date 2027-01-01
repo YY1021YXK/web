@@ -113,12 +113,12 @@ for published, slug, title, category, summary, body, toc in posts:
 <template>{escape(text)}</template></section>""")
 
 reading = ''.join(f'<li><a href="{links[slug]}">{title}</a></li>'
-                  for _, slug, title, *_ in posts if slug in ('walk', 'blog', 'notes'))
+                  for _, slug, title, *_ in posts if slug == 'walk')
 page('about.html', '关于我', '<h1>关于我</h1>', f"""<article>
 <h2>你好，我是 {author}。</h2>
-<p>欢迎来到舒云。这里有我整理的课堂笔记、搭建这个博客时遇到的问题，也有写给自己的生活随笔。</p>
-<p>这个网站用 Markdown 写作，用 Python 生成网页，再交给 GitHub Pages 发布。首页的天空照片也出现在一篇插图笔记里。</p>
-<h2>第一次来，可以从这几篇读起</h2><ul>{reading}</ul>
+<p>欢迎来到舒云。这里有我整理的课堂笔记，也有写给自己的生活随笔。</p>
+<p>这个网站用 Markdown 写作，用 Python 生成网页，再交给 GitHub Pages 发布。</p>
+<h2>推荐阅读</h2><ul>{reading}<li><a href="courses.html">计算机视觉</a></li></ul>
 <a class="back" href="https://github.com/{author}">我的 GitHub ↗</a></article>""", 'about')
 
 cv = asset('courses/cv.html')
