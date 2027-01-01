@@ -165,6 +165,18 @@ items.insert(0, f"""<section data-category="{elective}">
 <p>九章知识点、考试重点与 142 道自测题，附模拟卷和离线资料包。</p>
 <template>{escape(chapter_text)}</template></section>""")
 
+experiences = [
+    ('2023届 · 计科学长', '知乎', 'https://zhuanlan.zhihu.com/p/2087154080200274712'),
+    ('2023届 · 数据学长', '知乎', 'https://zhuanlan.zhihu.com/p/2086209289526560214'),
+    ('2023届 · 数据学长', '知乎', 'https://zhuanlan.zhihu.com/p/2087297708558119123'),
+    ('2022届 · 数据学长', '个人博客 · 经验帖合集', 'https://aaaaazbx.github.io/categories/Life%20Moments/%E4%BF%9D%E7%A0%94%E7%BB%8F%E9%AA%8C%E8%B4%B4/'),
+]
+for label, source, url in experiences:
+    items.append(f"""<section class="experience" data-category="保研经验分享">
+<div class="meta">保研经验分享　/　{escape(source)}</div>
+<h3><a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(label)}<span aria-hidden="true"> ↗</span></a></h3>
+<template>{escape(label.replace(" · ", ""))} {escape(url)}</template></section>""")
+
 buttons = ''.join(f'<button data-filter="{c}">{c}</button>' for c in categories)
 page('index.html', '首页', '<h1>舒云</h1><p>记录学习和成长。</p>', f"""
 <div id="posts"><h2>文章 <small>{len(items)}</small></h2><input type="search" placeholder="搜索标题或正文" aria-label="搜索文章"></div>

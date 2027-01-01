@@ -16,7 +16,6 @@ if (search) {
   const buttons = document.querySelectorAll('[data-filter]');
   const posts = document.querySelectorAll('[data-category]');
   const empty = document.querySelector('#empty');
-  const noResults = empty.textContent;
   function filter() {
     const category = document.querySelector('[data-filter][aria-pressed=true]').dataset.filter;
     const query = search.value.trim().toLowerCase();
@@ -24,9 +23,6 @@ if (search) {
       const content = post.textContent + post.querySelector('template').content.textContent;
       post.hidden = (category && post.dataset.category !== category) || !content.toLowerCase().includes(query);
     }
-    empty.textContent = category === '保研经验分享' && !query
-      ? '这里将收录学长们的保研经验，包括择校、夏令营、预推免和面试准备。首篇经验帖待更新。'
-      : noResults;
     empty.hidden = [...posts].some(post => !post.hidden);
   }
   search.oninput = filter;

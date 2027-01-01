@@ -163,3 +163,8 @@ header {text-shadow:0 1px 4px #092340aa}
   header {flex-wrap:wrap}
   #site-clock {order:1;width:100%;margin:5px 0 0;padding:0;border:0;font-size:14px}
 }
+
+section.experience {padding:20px 0}
+.experience h3 {margin:5px 0 0;font-size:21px}
+.experience a:after {content:""}
+.experience span {color:var(--blue);font-size:.85em}
