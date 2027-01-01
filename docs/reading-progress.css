@@ -18,6 +18,72 @@
   transform: translateX(calc((var(--reading-progress) - 1) * 100%));
 }
 
+.progress-computer {
+  --computer-width: 24px;
+  position: absolute;
+  top: 2px;
+  left: clamp(4px, calc(var(--reading-progress) * 100% - var(--computer-width) / 2),
+    calc(100% - var(--computer-width) - 4px));
+  width: var(--computer-width);
+  height: 22px;
+  filter: drop-shadow(0 2px 3px #102f4570);
+}
+
+.progress-monitor {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 24px;
+  height: 17px;
+  padding: 1px;
+  border: 2px solid #24516e;
+  border-radius: 3px;
+  background: #c8e9f4;
+  transform-origin: 50% 100%;
+}
+
+.progress-monitor::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 14px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #24516e;
+  clip-path: polygon(35% 0, 65% 0, 65% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 35% 50%);
+}
+
+.progress-screen {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 1px;
+  background: #123147;
+  color: #9ef6ff;
+  font: bold 10px/1 monospace;
+}
+
+.progress-check,
+.is-complete .progress-prompt { display: none; }
+.is-complete .progress-check { display: block; color: #b4ffce; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving:not(.is-complete) .progress-monitor {
+    animation: computer-rock 440ms ease-in-out infinite alternate;
+  }
+  .is-moving .progress-cursor {
+    animation: cursor-blink 400ms step-end infinite;
+  }
+  @keyframes computer-rock {
+    from { transform: rotate(calc(var(--travel-direction) * 2deg)); }
+    to { transform: rotate(calc(var(--travel-direction) * 9deg)); }
+  }
+  @keyframes cursor-blink {
+    50% { opacity: 0; }
+  }
+}
+
 @media (forced-colors: active) {
   .reading-progress::before {
     background: Highlight;
