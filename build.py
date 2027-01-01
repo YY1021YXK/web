@@ -33,6 +33,7 @@ def asset(name):
 
 css, js, sky = map(asset, ('style.css', 'blog.js', 'sky.jpg'))
 animation = asset("sky.js")
+progress_css, progress_js = map(asset, ('reading-progress.css', 'reading-progress.js'))
 
 def page(name, title, hero, content, kind):
     prefix = '../' if kind == 'post' else './'
@@ -41,6 +42,8 @@ def page(name, title, hero, content, kind):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · 舒云</title>
 <link rel="stylesheet" href="{prefix}{css}">
+<link rel="stylesheet" href="{prefix}{progress_css}">
+<script defer src="{prefix}{progress_js}"></script>
 <script defer src="{prefix}{js}"></script></head>
 <body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">舒云</a>
