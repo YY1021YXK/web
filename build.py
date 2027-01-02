@@ -5,9 +5,12 @@ from pathlib import Path
 from html import escape
 from datetime import date
 import markdown
+from security import protect_page
 
 root = Path(__file__).parent
 out = root / 'docs'
+course_page = out / 'courses/cv.html'
+course_page.write_text(protect_page(course_page.read_text(encoding='utf-8')), encoding='utf-8')
 author = 'YY1021YXK'
 posts = []
 for file in (root / 'posts').glob('*.md'):
@@ -73,6 +76,7 @@ def page(name, title, hero, content, kind):
 <footer>© {author} · <a href="https://github.com/{author}">GitHub ↗</a></footer></body></html>"""
     target = out / name
     target.parent.mkdir(parents=True, exist_ok=True)
+    html = protect_page(html)
     target.write_text(html, encoding='utf-8')
     return sha256(html.encode('utf-8')).hexdigest()[:12]
 
