@@ -37,6 +37,7 @@ def asset(name):
 css, js, sky = map(asset, ('style.css', 'blog.js', 'sky.jpg'))
 animation = asset("sky.js")
 progress_css, progress_js = map(asset, ('reading-progress.css', 'reading-progress.js'))
+visits_js = asset('visits.js')
 
 def page(name, title, hero, content, kind):
     prefix = '../' if kind == 'post' else './'
@@ -73,7 +74,12 @@ def page(name, title, hero, content, kind):
 <canvas aria-hidden="true"></canvas><script defer src="{prefix}{animation}"></script>
 <div class="intro">{hero}</div></div>
 <div class="board">{content}</div></main>
-<footer>© {author} · <a href="https://github.com/{author}">GitHub ↗</a></footer></body></html>"""
+<footer>© {author} · <a href="https://github.com/{author}">GitHub ↗</a>
+<div class="visit-counts" aria-label="访问统计">
+<span id="busuanzi_container_site_pv" style="display:none">总访问量 <span id="busuanzi_value_site_pv"></span> 次</span>
+<span id="busuanzi_container_site_uv" style="display:none">总访客数 <span id="busuanzi_value_site_uv"></span> 人次</span>
+<span id="visits-status" role="status">访问统计加载中…</span>
+</div></footer><script defer src="{prefix}{visits_js}"></script></body></html>"""
     target = out / name
     target.parent.mkdir(parents=True, exist_ok=True)
     html = protect_page(html)

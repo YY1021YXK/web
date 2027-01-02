@@ -197,6 +197,9 @@ section.experience {padding:20px 0}
 .experience span {color:var(--blue);font-size:.85em}
 .home .board {margin-top:-34px}
 
+.visit-counts {display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:13px}
+.visit-counts [id^="busuanzi_value"] {font-variant-numeric:tabular-nums}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes page-text-in {
     from { opacity: 0; translate: 0 14px; }

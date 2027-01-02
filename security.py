@@ -18,7 +18,7 @@ def protect_page(html):
         hashes.append(f"'sha256-{digest}'")
     policy = '; '.join([
         "default-src 'self'",
-        "script-src 'self' " + ' '.join(sorted(set(hashes))),
+        "script-src 'self' https://busuanzi.ibruce.info " + ' '.join(sorted(set(hashes))),
         "script-src-attr 'none'",
         # Existing course styles and animation controls use inline styles.
         "style-src 'self' 'unsafe-inline'",
